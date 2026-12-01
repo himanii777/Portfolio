@@ -1,10 +1,9 @@
 // src/components/Projects.jsx
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Reveal from "./Reveal.jsx";
 import SectionHead from "./SectionHead.jsx";
 import { ArrowUpRight, GitHubIcon } from "./Icons.jsx";
-import { projects, projectFilters } from "../data/projects.js";
+import { projects } from "../data/projects.js";
 
 const areaName = { language: "Language", vision: "Vision", other: "Other" };
 
@@ -119,39 +118,13 @@ const ProjectCard = ({ p, index }) => {
 };
 
 const Projects = () => {
-  const [filter, setFilter] = useState("all");
-  const shown = projects.filter((p) => filter === "all" || p.area === filter);
-
   return (
     <section className="band band--blush" id="projects">
       <div className="wrap">
-        <SectionHead label="Research and code" title="Projects">
-          <div
-            className="segmented"
-            role="tablist"
-            aria-label="Filter projects"
-          >
-            {projectFilters.map((f) => (
-              <button
-                key={f.id}
-                role="tab"
-                aria-selected={filter === f.id}
-                className={`segmented__btn ${filter === f.id ? "is-active" : ""}`}
-                onClick={() => setFilter(f.id)}
-              >
-                {f.label}
-                <span className="segmented__count">
-                  {f.id === "all"
-                    ? projects.length
-                    : projects.filter((p) => p.area === f.id).length}
-                </span>
-              </button>
-            ))}
-          </div>
-        </SectionHead>
+        <SectionHead label="Research" title="Projects" />
 
-        <div className="pgrid" key={filter}>
-          {shown.map((p, i) => (
+        <div className="pgrid">
+          {projects.map((p, i) => (
             <ProjectCard p={p} index={i} key={p.id} />
           ))}
         </div>

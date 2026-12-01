@@ -135,14 +135,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-
-      <button
-        className="hero__scroll"
-        onClick={() => scrollToSection("experience")}
-        aria-label="Scroll down"
-      >
-        <span />
-      </button>
     </section>
   );
 };

@@ -413,21 +413,6 @@
 .bbox__h--bl { bottom: -6px; left: -6px; }
 .bbox__h--br { bottom: -6px; right: -6px; }
 
-.bbox::after {
-  /* scanning line, like a detector sweeping the box */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100%;
-  background: linear-gradient(180deg, transparent, rgba(139, 31, 42, 0.12), transparent);
-  background-size: 100% 40%;
-  background-repeat: no-repeat;
-  animation: scan 3.6s ease-in-out infinite;
-  pointer-events: none;
-}
-
 .hero__summary {
   max-width: 33rem;
   font-size: 1.02rem;
@@ -639,7 +624,6 @@
   left: -6%;
   bottom: 6%;
   transform: translate(calc(var(--px) * 34px), calc(var(--py) * 34px));
-  animation: bob 6s ease-in-out infinite;
 }
 
 .float-card--school {
@@ -647,31 +631,6 @@
   top: 20%;
   box-shadow: 4px 4px 0 var(--accent);
   transform: translate(calc(var(--px) * 28px), calc(var(--py) * 28px));
-  animation: bob 6s ease-in-out -3s infinite;
-}
-
-.hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.6rem;
-  width: 26px;
-  height: 42px;
-  margin-left: -13px;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  opacity: 0.6;
-}
-
-.hero__scroll span {
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: wheel 1.8s ease-in-out infinite;
 }
 
 /* =========================================================
@@ -1026,8 +985,9 @@
 
 .pgrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  max-width: 740px;
 }
 
 .pcard-wrap {
@@ -1080,7 +1040,7 @@
 .pcard__media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -1220,6 +1180,7 @@
 }
 
 .gh-strip {
+  max-width: 740px;
   margin-top: 1rem;
   display: flex;
   align-items: center;
@@ -1956,9 +1917,6 @@
   }
   .cshape--wave,
   .cshape--orbit {
-    display: none;
-  }
-  .hero__scroll {
     display: none;
   }
 }
