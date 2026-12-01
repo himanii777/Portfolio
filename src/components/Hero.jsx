@@ -92,7 +92,7 @@ const Hero = () => {
             <circle cx="100" cy="100" r="96" />
           </svg>
           <span className="walker" aria-hidden="true">
-            <span className="walker__cat" />
+            <img src="/cat.png" alt="" />
           </span>
           <span className="stage__grid" aria-hidden="true" />
 
