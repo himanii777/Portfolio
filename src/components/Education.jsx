@@ -1,67 +1,47 @@
 // src/components/Education.jsx
-import "./Education.css";
+import Reveal from "./Reveal.jsx";
+import SectionHead from "./SectionHead.jsx";
 
-const educationEntries = [
+const schools = [
   {
     id: "kaist",
-    level: "University",
-    institution: "Korea Advanced Institute of Science and Technology (KAIST)",
-    location: "Daejeon, South Korea",
-    period: "2022 – Present · Expected graduation June 2026",
-    degree: "B.Sc. Double major in Aerospace Engineering and Computer Science",
-    bullets: [
-      "Focused on aerodynamics and aerospace-related applications.",
-      "Research background in large language models, computer vision, and generative modeling.",
-    ],
+    when: "2022 to 2026",
+    name: "Korea Advanced Institute of Science and Technology (KAIST)",
+    what: "B.S., double major in Aerospace Engineering and Computer Science",
+    note: "Graduated August 2026",
+    place: "Daejeon, South Korea",
   },
   {
     id: "ksa",
-    level: "High school",
-    institution: "Korea Science Academy of KAIST",
-    location: "Busan, South Korea",
-    period: "Graduated 2022",
-    degree: "Science-focused high school with advanced STEM curriculum",
-    bullets: [
-      "Built a strong foundation in mathematics, physics, and research-oriented study.",
-    ],
+    when: "Until 2022",
+    name: "Korea Science Academy of KAIST",
+    what: "Science focused high school",
+    note: "Graduated February 2022",
+    place: "Busan, South Korea",
   },
 ];
 
-const Education = () => {
-  return (
-    <section className="section education" id="education">
-      <div className="section__header">
-        <h2>Education</h2>
-        {/* <p>
-          A STEM-focused path from Korea Science Academy to a double major at
-          KAIST in Aerospace Engineering and Computer Science.
-        </p> */}
-      </div>
+const Education = () => (
+  <section className="band band--blush" id="education">
+    <div className="wrap">
+      <SectionHead label="Education" title="Where I studied" />
 
-      <div className="education__grid">
-        {educationEntries.map((ed) => (
-          <article key={ed.id} className="education__card reveal reveal--up">
-            <header className="education__header">
-              <span className="education__level">{ed.level}</span>
-              <h3 className="education__institution">{ed.institution}</h3>
-              <div className="education__meta">
-                <span>{ed.location}</span>
-                <span>·</span>
-                <span>{ed.period}</span>
-              </div>
-              <p className="education__degree">{ed.degree}</p>
-            </header>
-
-            <ul className="education__bullets">
-              {ed.bullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-          </article>
+      <ol className="edu">
+        {schools.map((s, i) => (
+          <Reveal as="li" key={s.id} delay={i * 80} className="edu__item">
+            <span className="edu__when">{s.when}</span>
+            <div>
+              <h3 className="edu__name">{s.name}</h3>
+              <p className="edu__what">{s.what}</p>
+              <p className="edu__note">
+                {s.note} · {s.place}
+              </p>
+            </div>
+          </Reveal>
         ))}
-      </div>
-    </section>
-  );
-};
+      </ol>
+    </div>
+  </section>
+);
 
 export default Education;

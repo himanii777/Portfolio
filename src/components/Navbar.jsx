@@ -1,108 +1,74 @@
 // src/components/Navbar.jsx
-import { useNavigate, useLocation } from "react-router-dom";
-
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { GitHubIcon, LinkedInIcon } from "./Icons.jsx";
+import useActiveSection, { sections, scrollToSection } from "./useActiveSection.js";
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const active = useActiveSection();
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const go = (id) => {
     setOpen(false);
-  };
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleLogoClick = () => {
-    if (location.pathname !== "/") {
-      // Navigate home first
-      navigate("/");
-      // After navigation completes, scroll to top
-      setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 50);
-    } else {
-      // If already home, smooth scroll to top
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollToSection(id);
   };
 
   return (
-    <header className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}>
-      <div className="navbar__inner">
-        {/* LOGO → Go to Home */}
-        {/* <div className="navbar__logo" onClick={() => handleNavClick("home")}>
+    <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
+      <div className="nav__inner">
+        <button className="nav__brand" onClick={() => go("home")}>
+          <img src="/cat.png" alt="" className="nav__cat" />
+          <span>LoRA The Explorer</span>
+        </button>
 
-          <img src="/cat.jpg" alt="cat logo" className="navbar__cat-logo" />
-
-          <span className="navbar__logo-text">LoRA The Explorer</span>
-        </div> */}
-        <div className="navbar__logo" onClick={handleLogoClick}>
-          <img src="/cat.jpg" alt="cat logo" className="navbar__cat-logo" />
-          <span className="navbar__logo-text">LoRA The Explorer</span>
-        </div>
-
-        {/* NAV LINKS */}
-        <nav className={`navbar__links ${open ? "navbar__links--open" : ""}`}>
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("skills")}
-          >
-            Skills
-          </button>
-
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("experience")}
-          >
-            Experience
-          </button>
-
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("ml-projects")}
-          >
-            ML Projects
-          </button>
-
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("fullstack-projects")}
-          >
-            Full-Stack Projects
-          </button>
-
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("education")}
-          >
-            Education
-          </button>
-
-          <button
-            className="navbar__link"
-            onClick={() => handleNavClick("contact")}
-          >
+        <nav className="nav__links" aria-label="Sections">
+          {sections
+            .filter((s) => s.id !== "contact")
+            .map((s) => (
+              <button
+                key={s.id}
+                className={`nav__link ${active === s.id ? "is-active" : ""}`}
+                onClick={() => go(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          <button className="nav__link nav__link--mobile-only" onClick={() => go("contact")}>
             Contact
           </button>
         </nav>
 
-        {/* MOBILE BURGER */}
+        <div className="nav__right">
+          <a href="https://github.com/himanii777" target="_blank" rel="noreferrer" aria-label="GitHub" className="nav__icon">
+            <GitHubIcon />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/himani-paudayal-226b602a9/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="nav__icon"
+          >
+            <LinkedInIcon />
+          </a>
+          <button className="btn btn--small" onClick={() => go("contact")}>
+            Contact
+          </button>
+        </div>
+
         <button
-          className="navbar__burger"
-          onClick={() => setOpen((prev) => !prev)}
+          className="nav__burger"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          <span />
           <span />
           <span />
         </button>

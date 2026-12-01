@@ -1,60 +1,148 @@
-const Hero = () => {
-  return (
-    <section className="section hero" id="home">
-      <div className="hero__main reveal reveal--up reveal-delay-1">
-        <p className="hero__eyebrow">Machine Learning · Full Stack</p>
-        <h1 className="hero__title">Himani Paudayal</h1>
-        <p className="hero__summary">
-          I’m a fourth-year KAIST student working with Deep Learning, NLP, LLMs, Computer Vision, and Generative Models. I also build full-stack applications with React, Node.js, and Spring Boot, bringing together AI models and real-world products.
-        </p>
+// src/components/Hero.jsx
+import { useRef } from "react";
+import HimaniPic from "../assets/Himani.jpg";
+import { scrollToSection } from "./useActiveSection.js";
 
-        <div className="hero__tags reveal reveal-delay-2">
-          <span className="hero__tag">LLMs and representations</span>
-          <span className="hero__tag">Vision and generative models</span>
-          <span className="hero__tag">NLP</span>
-          <span className="hero__tag">Full-stack development</span>
-          <span className="hero__tag">Backend engineering</span>
+const interests = [
+  "LLM interpretability",
+  "LLM alignment",
+  "AI detection",
+  "Computer vision",
+];
+
+const Hero = () => {
+  const stage = useRef(null);
+
+  // The layers around the photo drift at different depths as the mouse moves.
+  const onMove = (e) => {
+    const el = stage.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty(
+      "--px",
+      ((e.clientX - r.left) / r.width - 0.5).toFixed(3),
+    );
+    el.style.setProperty(
+      "--py",
+      ((e.clientY - r.top) / r.height - 0.5).toFixed(3),
+    );
+  };
+  const onLeave = () => {
+    stage.current?.style.setProperty("--px", 0);
+    stage.current?.style.setProperty("--py", 0);
+  };
+
+  return (
+    <section
+      className="hero"
+      id="home"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
+      <div className="hero__bg" aria-hidden="true">
+        <span className="hero__blob" />
+        <span className="hero__dots hero__dots--a" />
+        <span className="hero__dots hero__dots--b" />
+      </div>
+
+      <div className="hero__inner">
+        <div className="hero__text">
+          <p className="hero__hello">
+            <span className="hero__rule" />
+            Hello, I'm
+          </p>
+
+          <h1 className="hero__name">
+            Himani
+            <br />
+            Paudayal
+          </h1>
+
+          <div className="bbox">
+            <span className="bbox__text">
+              LLM Research &amp; Computer Vision
+            </span>
+            <i className="bbox__h bbox__h--tl" />
+            <i className="bbox__h bbox__h--tr" />
+            <i className="bbox__h bbox__h--bl" />
+            <i className="bbox__h bbox__h--br" />
+          </div>
+
+          <p className="hero__summary">
+            I'm starting my master's in Computing at Simon Fraser University in
+            January 2027, supervised by Professor Marzena Karpinska. My research
+            interests are LLM interpretability and alignment, AI detection, and
+            computer vision.
+          </p>
+
+          <div className="interests-row">
+            <span className="interests-row__label">Research interests</span>
+            <ul>
+              {interests.map((it, i) => (
+                <li key={it} style={{ animationDelay: `${0.5 + i * 0.1}s` }}>
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="hero__actions">
+            <button
+              className="btn btn--dark"
+              onClick={() => scrollToSection("projects")}
+            >
+              View projects
+            </button>
+            <a
+              className="btn btn--light"
+              href="https://www.linkedin.com/in/himani-paudayal-226b602a9/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
 
-        <div className="hero__actions reveal reveal-delay-3">
-          <a href="#ml-projects" className="btn btn--primary">
-            View ML Projects
-          </a>
-          <a href="#fullstack-projects" className="btn btn--primary">
-            View Full-Stack Projects
-          </a>
-          <a href="#experience" className="btn btn--primary">
-            View Experiences
-          </a>
+        <div className="stage" ref={stage}>
+          <span className="stage__halo" />
+          <span className="stage__rings" />
+          <span className="stage__outline" />
+          <div className="stage__photo">
+            <img src={HimaniPic} alt="Himani Paudayal" />
+          </div>
+
+          {/* decorative shapes */}
+          <svg
+            className="shape shape--arc"
+            viewBox="0 0 200 200"
+            aria-hidden="true"
+          >
+            <circle cx="100" cy="100" r="96" />
+          </svg>
+          <span className="walker" aria-hidden="true">
+            <img src="/cat.png" alt="" />
+          </span>
+          <span className="stage__grid" aria-hidden="true" />
+
+          <div className="float-card float-card--school">
+            <span className="float-card__label">Graduated</span>
+            KAIST, 2026
+          </div>
+          <div className="float-card float-card--free">
+            <span className="float-card__label">When I'm free</span>
+            Travelling and painting
+          </div>
         </div>
       </div>
 
-   
-      <aside className="hero__side-card reveal reveal--right reveal-delay-2">
-        <button className="hero__pill">About me</button>
-
-        <div className="hero__mug">
-          <div className="hero__heart"></div>
-          <div className="hero__mug-body"></div>
-          <div className="hero__mug-handle"></div>
-        </div>
-
-        <div className="hero__photo-frame">
-          <img src="/Himani.jpg" alt="Himani Paudayal" />
-        </div>
-
-     
-
-        <p className="hero__card-text">
-          Outside of work, I’m someone who genuinely enjoys learning new things.I start most days with a much-needed morning coffee, and when I’m not coding, you’ll probably find me painting.
-        </p>
-
-        {/* <div className="hero__meta">
-          <span className="hero__meta-pill">KAIST</span>
-          <span className="hero__meta-pill">RL for robotics</span>
-          <span className="hero__meta-pill">LLMs and vision</span>
-        </div> */}
-      </aside>
+      <button
+        className="hero__scroll"
+        onClick={() => scrollToSection("experience")}
+        aria-label="Scroll down"
+      >
+        <span />
+      </button>
     </section>
   );
 };

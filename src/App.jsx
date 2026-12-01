@@ -1,69 +1,34 @@
-import { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
-import "./App.css";
+// src/App.jsx
+import { useMatch } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
+import Hero from "./components/Hero.jsx";
+import Experience from "./components/Experience.jsx";
+import Projects from "./components/Projects.jsx";
+import Skills from "./components/Skills.jsx";
+import Education from "./components/Education.jsx";
+import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import Home from "./components/Home.jsx";
-import MLProjectDetail from "./components/MLProjectDetail.jsx";
-import FullstackProjectDetail from "./components/FullstackProjectDetail.jsx";
-import ScrollToTop from "./components/ScrollToTop";
-
-
-import HimaniPic from "./assets/Himani.jpg";
-
-const Splash = ({ onProceed }) => {
-  return (
-    <div className="splash">
-      <div className="splash__rings" />
-      <div className="splash__content">
-        <div className="splash__top">
-          <div className="splash__avatar-ring">
-            <img
-              src={HimaniPic}
-              alt="Himani Paudayal"
-              className="splash__avatar-img"
-            />
-          </div>
-          <p className="splash__tagline">ML · Full-stack</p>
-          <div className="splash__typing">
-            <span className="splash__typing-text">Hi!! I am Himani</span>
-            <span className="splash__caret" />
-          </div>
-        </div>
-        <button className="btn btn--primary splash__btn" onClick={onProceed}>
-          $ sudo explore
-        </button>
-      </div>
-    </div>
-  );
-};
+import ProjectModal from "./components/ProjectModal.jsx";
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
-
-  useEffect(() => {
-    document.body.style.overflow = showSplash ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [showSplash]);
-
-  const handleProceed = () => {
-    setShowSplash(false);
-  };
+  const current = useMatch("/projects/:projectId");
+  const legacy = useMatch("/ml/:projectId"); // links from the old site
+  const projectId = (current || legacy)?.params.projectId;
 
   return (
     <div className="app">
-      {showSplash && <Splash onProceed={handleProceed} />}
       <Navbar />
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/ml/:projectId" element={<MLProjectDetail />} />
-        <Route path="/fullstack/:projectId" element={<FullstackProjectDetail />} />
-      </Routes>
+      <main>
+        <Hero />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
       <Footer />
+      {projectId && <ProjectModal projectId={projectId} />}
     </div>
   );
 }

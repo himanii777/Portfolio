@@ -1,16 +1,22 @@
-# React + Vite
+# LoRA The Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site of Himani Paudayal: LLM research and computer vision.
+Live at https://himanip.vercel.app
 
-Currently, two official plugins are available:
+## Run it locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Where to edit things
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/data/experience.js`: jobs, research roles and dates
+- `src/data/projects.js`: project cards and the pop up text for each one
+- `src/components/Sidebar.jsx`: name, title, short intro, "Currently" line and the menu
+- `src/components/About.jsx`: the about paragraphs
+- `src/components/Skills.jsx`: skill rows
+- `src/App.css` and `src/index.css`: all styling. Colours are the variables at the top of `index.css`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Built with React and Vite. Pushing to `main` deploys on Vercel; `vercel.json` makes direct links like `/projects/spectral-lora` work.

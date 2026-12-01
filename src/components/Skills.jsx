@@ -1,75 +1,90 @@
 // src/components/Skills.jsx
+import Reveal from "./Reveal.jsx";
+import SectionHead from "./SectionHead.jsx";
 
-import "./Skills.css";
-const programmingTools = [
-  { name: "Python", icon: "python.png" },
-  { name: "JavaScript", icon: "javascript.png" },
-  { name: "Java", icon: "java.png" },
-  { name: "C", icon: "C.png" },
-  { name: "HTML", icon: "html.png" },
-  { name: "CSS", icon: "css.png" },
-  { name: "SQL", icon: "sql.png" },
-  { name: "MATLAB", icon: "matlab.jpg" },
-];
-
-const libraries = [
-  { name: "PyTorch", icon: "pytorcj.png" },
-  { name: "scikit-learn", icon: "sklearn.png" },
-  { name: "OpenCV", icon: "opencv.png" },
-  { name: "Pandas", icon: "pd.png" },
-  { name: "React.js", icon: "react.png" },
-  { name: "Express.js", icon: "express.png" },
-  { name: "Node.js", icon: "nodejs.png" },
-  { name: "Spring Boot", icon: "sb.webp" },
-  { name: "MongoDB", icon: "mongodb.png" },
-  { name: "PostgreSQL", icon: "ps.png" },
-  { name: "Docker", icon: "docker.webp" },
-  { name: "Git", icon: "git.png" },
-];
-
-const groups = [
+const rows = [
   {
-    title: "Programming languages",
-    items: programmingTools,
+    label: "Research",
+    items: [
+      { name: "LLM fine-tuning" },
+      { name: "LoRA" },
+      { name: "Model compression" },
+      { name: "Quantization and pruning" },
+      { name: "Interpretability" },
+      { name: "3D reconstruction" },
+      { name: "Generative models" },
+      { name: "Object detection" },
+    ],
   },
   {
-    title: "Developer tools/ libraries",
-    items: libraries,
+    label: "ML frameworks",
+    items: [
+      { name: "PyTorch" },
+      { name: "TensorFlow" },
+      { name: "bitsandbytes" },
+      { name: "Intel Neural Compressor" },
+      { name: "YOLO" },
+      { name: "Gaussian Splatting" },
+      { name: "Depth Anything" },
+      { name: "StyleGAN and CLIP" },
+      { name: "scikit-learn" },
+      { name: "OpenCV" },
+    ],
+  },
+  {
+    label: "Languages",
+    items: [
+      { name: "Python" },
+      { name: "Rust" },
+      { name: "Java" },
+      { name: "JavaScript" },
+      { name: "C" },
+      { name: "SQL" },
+      { name: "MATLAB" },
+    ],
+  },
+  {
+    label: "Engineering",
+    items: [
+      { name: "Docker" },
+      { name: "Git" },
+      { name: "PostgreSQL" },
+      { name: "MongoDB" },
+      { name: "React" },
+      { name: "Node.js" },
+      { name: "Spring Boot" },
+    ],
   },
 ];
 
-const Skills = () => {
-  return (
-    <section className="section skills" id="skills">
-      {/* Added reveal classes for consistent entrance */}
-      <div className="section__header reveal reveal--up">
-        <h2>Skills</h2>
-      </div>
+const Chip = ({ s }) => <span className="skill">{s.name}</span>;
 
-      {/* Added reveal classes here as well */}
-      <div className="skills__grid reveal reveal--up">
-        {groups.map((group) => (
-          <div className="skills__group" key={group.title}>
-            <h3 className="skills__title">{group.title}</h3>
-            <div className="skills__items">
-              {group.items.map((skill) => (
-                <div className="skills__item" key={skill.name}>
-                  {skill.icon && (
-                    <img
-                      src={`/${skill.icon}`}
-                      alt={skill.name}
-                      className="skills__icon"
-                    />
-                  )}
-                  <span>{skill.name}</span>
-                </div>
-              ))}
+const Skills = () => (
+  <section className="band" id="skills">
+    <div className="wrap">
+      <SectionHead label="Skills" title="What I work with" />
+
+      <div className="marquees">
+        {rows.map((row, i) => (
+          <Reveal key={row.label} delay={i * 80} className="marquee-row">
+            <span className="marquee-row__label">{row.label}</span>
+            <div className={`marquee ${i % 2 ? "marquee--reverse" : ""}`}>
+              <div className="marquee__track">
+                {row.items.map((s) => (
+                  <Chip s={s} key={s.name} />
+                ))}
+                <span className="marquee__copy" aria-hidden="true">
+                  {row.items.map((s) => (
+                    <Chip s={s} key={s.name} />
+                  ))}
+                </span>
+              </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Skills;
