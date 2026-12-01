@@ -1,5 +1,4 @@
 // src/components/Hero.jsx
-import { useRef } from "react";
 import HimaniPic from "../assets/Himani.jpg";
 import { scrollToSection } from "./useActiveSection.js";
 
@@ -11,34 +10,8 @@ const interests = [
 ];
 
 const Hero = () => {
-  const stage = useRef(null);
-
-  // The layers around the photo drift at different depths as the mouse moves.
-  const onMove = (e) => {
-    const el = stage.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty(
-      "--px",
-      ((e.clientX - r.left) / r.width - 0.5).toFixed(3),
-    );
-    el.style.setProperty(
-      "--py",
-      ((e.clientY - r.top) / r.height - 0.5).toFixed(3),
-    );
-  };
-  const onLeave = () => {
-    stage.current?.style.setProperty("--px", 0);
-    stage.current?.style.setProperty("--py", 0);
-  };
-
   return (
-    <section
-      className="hero"
-      id="home"
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-    >
+    <section className="hero" id="home">
       <div className="hero__bg" aria-hidden="true">
         <span className="hero__blob" />
         <span className="hero__dots hero__dots--a" />
@@ -104,7 +77,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="stage" ref={stage}>
+        <div className="stage">
           <span className="stage__halo" />
           <span className="stage__rings" />
           <span className="stage__outline" />

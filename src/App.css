@@ -489,7 +489,7 @@
   border-radius: 50%;
   background: #fff;
   opacity: 0.55;
-  transform: translate(calc(var(--px) * 10px), calc(var(--py) * 10px));
+  transform: translate(0, 0);
 }
 
 .stage__rings {
@@ -501,7 +501,7 @@
     0 0 0 26px rgba(232, 196, 189, 0.55),
     0 0 0 54px rgba(232, 196, 189, 0.3),
     0 0 0 84px rgba(232, 196, 189, 0.14);
-  transform: translate(calc(var(--px) * -8px), calc(var(--py) * -8px));
+  transform: translate(0, 0);
 }
 
 .stage__outline {
@@ -509,7 +509,7 @@
   inset: 4%;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
-  transform: translate(calc(-14px + var(--px) * 22px), calc(10px + var(--py) * 22px));
+  transform: translate(-14px, 10px);
 }
 
 .stage__photo {
@@ -519,7 +519,7 @@
   overflow: hidden;
   background: var(--rose);
   box-shadow: 0 30px 60px rgba(110, 30, 40, 0.22);
-  transform: translate(calc(var(--px) * 6px), calc(var(--py) * 6px));
+  transform: translate(0, 0);
 }
 
 .stage__photo img {
@@ -531,9 +531,7 @@
   transition: transform 1s var(--ease);
 }
 
-.stage:hover .stage__photo img {
-  transform: scale(1.17);
-}
+
 
 /* decorative shapes around the photo */
 
@@ -581,7 +579,7 @@
   height: 92px;
   background: radial-gradient(var(--ink) 1.4px, transparent 1.5px) 0 0 / 13px 13px;
   opacity: 0.35;
-  transform: translate(calc(var(--px) * -18px), calc(var(--py) * -18px));
+  transform: translate(0, 0);
 }
 
 .float-card {
@@ -623,14 +621,14 @@
 .float-card--free {
   left: -6%;
   bottom: 6%;
-  transform: translate(calc(var(--px) * 34px), calc(var(--py) * 34px));
+  transform: translate(0, 0);
 }
 
 .float-card--school {
   right: -4%;
   top: 20%;
   box-shadow: 4px 4px 0 var(--accent);
-  transform: translate(calc(var(--px) * 28px), calc(var(--py) * 28px));
+  transform: translate(0, 0);
 }
 
 /* =========================================================
