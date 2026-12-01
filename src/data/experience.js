@@ -13,8 +13,8 @@ export const experience = [
         title: "Research Assistant, Medical AI Interpretability",
         when: "Sep 2026 to present",
         current: true,
-        line: "Interpretability of deep learning models that estimate gestational age from obstetric ultrasound video.",
-        tags: ["Interpretability", "Video models", "Medical AI"],
+        line: "Interpretability of deep learning models that estimate gestational age from blind sweep ultrasound frames, aiming to explain why they are more accurate than sonographers.",
+        tags: ["Interpretability", "Blind sweep ultrasound", "Medical AI"],
       },
     ],
   },
@@ -27,7 +27,7 @@ export const experience = [
       {
         title: "Research Collaborator, LLM Alignment and Interpretability",
         when: "Mar 2026 to Nov 2026",
-        line: "A multilingual benchmark of matched contrast prompts built from real user and chatbot conversations, to find which situational pressures push models toward misaligned responses. I also evaluated frontier and open weight models across languages.",
+        line: "Team project building a multilingual benchmark of matched contrast prompts from real user and chatbot conversations, to find which situational pressures push LLMs toward misaligned responses. Contributed to dataset construction, human review of the evaluation set, and model evaluation across languages.",
         tags: ["LLM alignment", "Interpretability", "Multilingual evaluation"],
       },
     ],
@@ -41,7 +41,7 @@ export const experience = [
       {
         title: "Computer Vision Intern",
         when: "Jan 2026 to Feb 2026",
-        line: "Monocular 3D reconstruction of indoor scenes with Depth Anything v3 and Gaussian Splatting, plus 3D object detection with YOLO.",
+        line: "Built a monocular 3D reconstruction pipeline for indoor scenes with Depth Anything v3 and Gaussian Splatting, fused depth based point clouds across frames, and projected YOLO detections into 3D object and defect point clouds.",
         tags: ["3D vision", "Gaussian Splatting", "YOLO"],
       },
     ],
@@ -56,13 +56,13 @@ export const experience = [
       {
         title: "ML Intern, Interactive Computing Lab",
         when: "Jul 2025 to Aug 2025",
-        line: "Quantization and pruning of small language models (DeepSeek, Qwen) for on device inference.",
+        line: "Compressed DeepSeek and Qwen small language models with quantization and pruning for on device inference, then benchmarked latency, memory and output quality on Snapdragon devices.",
         tags: ["LLM compression", "Quantization", "On device"],
       },
       {
         title: "Undergraduate Researcher, Data Intelligence Lab",
         when: "Jan 2025 to Jun 2025",
-        line: "Analysis of LoRA versus full fine-tuning, and Spectral LoRA for layer wise rank assignment.",
+        line: "Reproduced the LoRA versus full fine-tuning intruder dimension analysis and proposed Spectral LoRA, which sets each layer's rank from the spectral gaps of its pretrained weights.",
         tags: ["LoRA", "Fine-tuning", "Spectral analysis"],
       },
       {
@@ -89,7 +89,7 @@ export const experience = [
       {
         title: "ML Intern",
         when: "Jun 2024 to Aug 2024",
-        line: "GAN based motion deblurring and image dehazing for robotic vision.",
+        line: "Implemented GAN based motion deblurring with DeblurGAN and a dark channel prior dehazing pipeline for robotic vision.",
         tags: ["GANs", "Image restoration"],
       },
     ],
