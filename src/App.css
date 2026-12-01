@@ -957,6 +957,37 @@
   margin-top: 0.1rem;
 }
 
+.role__type {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+
+.role__type--research {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+
+.role__type--internship {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+}
+
+.role__type--part-time {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
 .role__now {
   margin-left: 0.6rem;
   font-family: var(--sans);

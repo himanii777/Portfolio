@@ -40,6 +40,13 @@ const Experience = () => (
                   <li className="role" key={r.title}>
                     <h4 className="role__title">{r.title}</h4>
                     <p className="role__when">
+                      {r.type && (
+                        <span
+                          className={`role__type role__type--${r.type.toLowerCase().replace(" ", "-")}`}
+                        >
+                          {r.type}
+                        </span>
+                      )}
                       {r.when}
                       {r.current && <span className="role__now">Current</span>}
                     </p>
