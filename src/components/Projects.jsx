@@ -78,13 +78,20 @@ const ProjectCard = ({ p, index }) => {
 
   return (
     <Reveal
-      delay={(index % 2) * 70}
+      delay={(index % 3) * 70}
       className={`pcard-wrap ${p.featured ? "pcard-wrap--wide" : ""}`}
     >
-      <button
-        type="button"
+      <div
+        role="button"
+        tabIndex={0}
         className="pcard"
         onClick={open}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        }}
         onPointerMove={onMove}
       >
         <span className="pcard__media">
@@ -111,8 +118,26 @@ const ProjectCard = ({ p, index }) => {
               <span key={t}>{t}</span>
             ))}
           </span>
+          {p.links.some((l) => l.onCard) && (
+            <span className="pcard__links">
+              {p.links
+                .filter((l) => l.onCard)
+                .map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                  >
+                    {l.label} <ArrowUpRight />
+                  </a>
+                ))}
+            </span>
+          )}
         </span>
-      </button>
+      </div>
     </Reveal>
   );
 };

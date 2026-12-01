@@ -6,6 +6,8 @@ import spectralHeatmap from "../assets/ml/spectral-lora-heatmap.png";
 import spectralGaps from "../assets/ml/spectral-lora-average-gaps.png";
 import styleclipResults from "../assets/ml/styleclip-results.png";
 import styleclipProblem from "../assets/ml/styleclip-problem.png";
+import hanArchitecture from "../assets/ml/3han-architecture.png";
+import hanConfusion from "../assets/ml/3han-confusion-matrix.png";
 
 export const projects = [
   {
@@ -48,7 +50,7 @@ export const projects = [
         label: "Code (RoBERTa)",
         url: "https://github.com/himanii777/LoRA-from-scratch-for-RoBERTa",
       },
-      { label: "Base paper", url: "https://arxiv.org/abs/2410.21228" },
+      { label: "Paper", url: "https://arxiv.org/abs/2410.21228", onCard: true },
     ],
   },
   {
@@ -92,6 +94,37 @@ export const projects = [
         url: "https://drive.google.com/file/d/1hD8vL7_lSOwZ1lC2b5JY6oTJNRUGiw8h/view?usp=sharing",
       },
       { label: "Base paper", url: "https://arxiv.org/abs/2103.17249" },
+    ],
+  },
+  {
+    id: "3han-fake-news",
+    area: "language",
+    year: "2024",
+    title: "3HAN fake news detector",
+    subtitle:
+      "Reading an article the way people do: words, then sentences, then the headline.",
+    question:
+      "Can a model tell real news from fake by paying attention at three levels: words, sentences and the headline?",
+    did: [
+      "Implemented 3HAN in PyTorch with bidirectional GRUs and attention at each level.",
+      "Built the pipeline that splits each article into sentences and words.",
+      "Dealt with class imbalance and very long articles using balanced sampling and truncation.",
+    ],
+    found: [
+      "About 95.7% accuracy on the test split.",
+      "Precision and recall both above 0.95.",
+      "Attention on the headline gave a clear boost.",
+    ],
+    tech: ["PyTorch", "NLP", "Attention", "GRU"],
+    images: [
+      {
+        src: hanArchitecture,
+        caption: "Three levels of attention: word, sentence and headline.",
+      },
+      { src: hanConfusion, caption: "Confusion matrix on the test split." },
+    ],
+    links: [
+      { label: "Code", url: "https://github.com/himanii777/3HAN_pytorch" },
     ],
   },
 ];

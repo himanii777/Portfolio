@@ -985,9 +985,8 @@
 
 .pgrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
-  max-width: 740px;
 }
 
 .pcard-wrap {
@@ -1170,6 +1169,36 @@
   margin-top: 0.5rem;
 }
 
+.pcard {
+  cursor: pointer;
+}
+
+.pcard__links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.pcard__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  background: #fff;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.pcard__links a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .pcard__tech span {
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -1180,7 +1209,6 @@
 }
 
 .gh-strip {
-  max-width: 740px;
   margin-top: 1rem;
   display: flex;
   align-items: center;
@@ -1963,7 +1991,16 @@
 }
 
 @media (max-width: 1000px) {
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .orgs:hover .org.is-shown {
     opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .pgrid {
+    grid-template-columns: 1fr;
   }
 }
