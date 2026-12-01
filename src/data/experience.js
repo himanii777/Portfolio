@@ -41,7 +41,7 @@ export const experience = [
       {
         title: "Computer Vision Intern",
         when: "Jan 2026 to Feb 2026",
-        line: "Built a monocular 3D reconstruction pipeline for indoor scenes with Depth Anything v3 and Gaussian Splatting, fused depth based point clouds across frames, and projected YOLO detections into 3D object and defect point clouds.",
+        line: "Indoor 3D reconstruction from 360 camera frames using Depth Anything v3 and Gaussian Splatting, with YOLO detections projected into 3D object and defect point clouds.",
         tags: ["3D vision", "Gaussian Splatting", "YOLO"],
       },
     ],

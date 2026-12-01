@@ -42,10 +42,8 @@ const Hero = () => {
           </div>
 
           <p className="hero__summary">
-            I'm starting my master's in Computing at Simon Fraser University in
-            January 2027, supervised by Professor Marzena Karpinska. My research
-            interests are LLM interpretability and alignment, AI detection, and
-            computer vision.
+            My research interests are LLM interpretability and alignment, AI
+            detection, and computer vision.
           </p>
 
           <div className="interests-row">
