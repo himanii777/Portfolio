@@ -562,13 +562,17 @@
   animation: walk-arc 16s ease-in-out infinite;
 }
 
-.walker img {
+.walker__cat {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 62px;
-  translate: -50% -88%;
-  animation: walk-face 16s linear infinite;
+  width: 64px;
+  height: 50.5px;
+  translate: -50% -86%;
+  background: url("/cat-walk.png") 0 0 / 512px 50.5px no-repeat;
+  animation:
+    walk-face 16s linear infinite,
+    cat-steps 0.75s steps(8) infinite;
 }
 
 .stage__grid {
@@ -1814,6 +1818,7 @@
 
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes walk-arc { 0%, 100% { rotate: -30deg; } 50% { rotate: 30deg; } }
+@keyframes cat-steps { to { background-position: -512px 0; } }
 @keyframes walk-face { 0%, 49.9% { scale: 1 1; } 50%, 100% { scale: -1 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes drift { 50% { translate: 6px -6px; } }
