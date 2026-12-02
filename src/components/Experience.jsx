@@ -2,6 +2,7 @@
 // LinkedIn style: one block per organisation, every role I held there listed inside.
 import Reveal from "./Reveal.jsx";
 import SectionHead from "./SectionHead.jsx";
+import ListeningGirl from "./ListeningGirl.jsx";
 import { experience } from "../data/experience.js";
 
 const Experience = () => (
@@ -13,11 +14,8 @@ const Experience = () => (
           Research labs and industry teams in Korea, Nepal and Canada, across
           language models, 3D vision and medical AI.
         </p>
-        <div className="orbit" aria-hidden="true">
-          <span className="orbit__ring orbit__ring--1" />
-          <span className="orbit__ring orbit__ring--2" />
-          <span className="orbit__ring orbit__ring--3" />
-          <img src="/cat.png" alt="" className="orbit__cat" />
+        <div className="listening">
+          <ListeningGirl />
         </div>
       </div>
 

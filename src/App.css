@@ -750,45 +750,52 @@
   margin-top: -1rem;
 }
 
-.orbit {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  margin-top: 2.6rem;
+.listening {
+  width: 190px;
+  margin-top: 3.6rem;
 }
 
-.orbit__ring {
+.lg {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 520 / 580;
+}
+
+.lg__body,
+.lg__head {
   position: absolute;
   inset: 0;
-  margin: auto;
-  border-radius: 50%;
-  border: 1.5px solid var(--rose);
+  width: 100%;
+  height: 100%;
 }
 
-.orbit__ring::after {
-  content: "";
+/* head bobbing to the beat, pivoting at the neck */
+.lg__head {
+  transform-origin: 33.9% 30.0%;
+  animation: nod 0.95s ease-in-out infinite;
+}
+
+.lg__notes {
   position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  border-radius: 50%;
-  background: var(--accent);
+  left: 14%;
+  top: -6%;
+  width: 15%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.orbit__ring--1 { width: 100%; height: 100%; animation: spin 26s linear infinite; }
-.orbit__ring--2 { width: 68%; height: 68%; border-style: dashed; border-color: var(--accent-line); animation: spin 18s linear infinite reverse; }
-.orbit__ring--3 { width: 36%; height: 36%; background: var(--blush); border: none; }
-.orbit__ring--3::after { display: none; }
+.lg-note { fill: var(--accent); }
 
-.orbit__cat {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 48px;
-  translate: -50% -55%;
+/* notes drift up out of the headphones and fade */
+.lg-note {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: note-up 3.6s ease-out infinite;
 }
+.lg-note--1 { --dx: -26px; --tilt: -14deg; }
+.lg-note--2 { --dx: 22px; --tilt: 12deg; animation-delay: 1.2s; }
+.lg-note--3 { --dx: -6px; --tilt: -6deg; animation-delay: 2.4s; }
 
 /* =========================================================
    Shared pieces
@@ -1909,6 +1916,16 @@
   0%, 94% { opacity: 0; }
   100% { opacity: 1; }
 }
+@keyframes nod {
+  0%, 100% { rotate: 0deg; }
+  35% { rotate: 4deg; }
+  65% { rotate: -1deg; }
+}
+@keyframes note-up {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -46px) scale(1.05) rotate(var(--tilt)); }
+}
 @keyframes breathe-cat { 50% { transform: scaleY(1.05); } }
 @keyframes float-z {
   0% { opacity: 0; transform: translate(0, 0); }
@@ -2016,7 +2033,7 @@
   .exp__side {
     position: static;
   }
-  .orbit {
+  .listening {
     display: none;
   }
 }
