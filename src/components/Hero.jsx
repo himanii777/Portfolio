@@ -99,6 +99,20 @@ const Hero = () => {
           <div className="float-card float-card--school">
             <span className="float-card__label">Graduated</span>
             KAIST, 2026
+            {/* the cat takes a nap here after each lap */}
+            <span className="sleeper" aria-hidden="true">
+              <svg viewBox="0 0 160 62">
+                <path
+                  className="sleeper__cat"
+                  d="M30,58 C20,58 17,50 22,43 C30,28 48,19 68,19 C88,19 104,24 115,31 C117,28 119,25 121,24 L125,15 L130,24 C133,23.5 136,23.5 139,24.5 L143,16 L147,27 C152,32 153,40 150,46 C154,47 158,49 159,52 C160,56 157,58 153,58 Z"
+                />
+                <path className="sleeper__tail" d="M30,54 C16,57 6,55 3,47" />
+                <path className="sleeper__eye" d="M135,38 q3,2.4 6,0" />
+              </svg>
+              <span className="sleeper__z sleeper__z--1">z</span>
+              <span className="sleeper__z sleeper__z--2">z</span>
+              <span className="sleeper__z sleeper__z--3">z</span>
+            </span>
           </div>
           <div className="float-card float-card--free">
             <span className="float-card__label">When I'm free</span>
