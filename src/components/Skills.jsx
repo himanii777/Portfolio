@@ -57,32 +57,32 @@ const rows = [
   },
 ];
 
-const Chip = ({ s }) => <span className="skill">{s.name}</span>;
-
 const Skills = () => (
   <section className="band" id="skills">
     <div className="wrap">
       <SectionHead label="Skills" title="What I work with" />
 
-      <div className="marquees">
-        {rows.map((row, i) => (
-          <Reveal key={row.label} delay={i * 80} className="marquee-row">
-            <span className="marquee-row__label">{row.label}</span>
-            <div className={`marquee ${i % 2 ? "marquee--reverse" : ""}`}>
-              <div className="marquee__track">
+      <Reveal className="tree">
+        <div className="tree__root" aria-hidden="true">
+          <img src="/cat.png" alt="" />
+        </div>
+        <ul className="tree__branches">
+          {rows.map((row, i) => (
+            <li
+              key={row.label}
+              className={`branch ${i === 0 ? "branch--lead" : ""}`}
+              style={{ animationDelay: `${0.15 + i * 0.1}s` }}
+            >
+              <span className="branch__label">{row.label}</span>
+              <ul className="branch__leaves">
                 {row.items.map((s) => (
-                  <Chip s={s} key={s.name} />
+                  <li key={s.name}>{s.name}</li>
                 ))}
-                <span className="marquee__copy" aria-hidden="true">
-                  {row.items.map((s) => (
-                    <Chip s={s} key={s.name} />
-                  ))}
-                </span>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </div>
   </section>
 );
