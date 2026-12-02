@@ -559,7 +559,7 @@
   inset: 6%;
   z-index: 1;
   pointer-events: none;
-  animation: lap 34s linear infinite;
+  animation: lap 22s linear infinite;
 }
 
 .walker img {
@@ -578,7 +578,7 @@
   width: 78px;
   pointer-events: none;
   opacity: 0;
-  animation: nap 34s linear infinite;
+  animation: nap 22s linear infinite;
 }
 
 .sleeper svg {
@@ -1897,17 +1897,18 @@
    ========================================================= */
 
 @keyframes spin { to { rotate: 360deg; } }
-/* one full lap clockwise (about 26s), then a nap on the card (about 8s) */
+/* half a lap: out from behind the "When I'm free" card, up over the top of the
+   photo (about 14s), then a nap on the "Graduated" card (about 8s) */
 @keyframes lap {
-  0% { rotate: 47deg; opacity: 0; }
-  2% { opacity: 1; }
-  76% { rotate: 407deg; opacity: 1; }
-  78%, 100% { rotate: 407deg; opacity: 0; }
+  0% { rotate: -133deg; opacity: 0; }
+  3% { opacity: 1; }
+  64% { rotate: 47deg; opacity: 1; }
+  66%, 100% { rotate: 47deg; opacity: 0; }
 }
 @keyframes nap {
-  0% { opacity: 1; }
-  2%, 76% { opacity: 0; }
-  79%, 100% { opacity: 1; }
+  0%, 64% { opacity: 0; }
+  67%, 97% { opacity: 1; }
+  100% { opacity: 0; }
 }
 @keyframes breathe-cat { 50% { transform: scaleY(1.05); } }
 @keyframes float-z {
