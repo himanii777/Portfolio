@@ -44,7 +44,7 @@ const rows = [
     ],
   },
   {
-    label: "Engineering",
+    label: "Tools and web",
     items: [
       { name: "Docker" },
       { name: "Git" },
